@@ -2,11 +2,11 @@ name: Build torch-tb-profiler Pip Package
 
 on:
   # TODO: Add an on_release trigger to build on tags
-  workflow_dispatch:
+  workflow_dispatch: null
 
 jobs:
   build-package:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - uses: actions/checkout@v2
       - name: build pip package

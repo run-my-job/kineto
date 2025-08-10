@@ -1,10 +1,6 @@
 name: libkineto PR Test on A10G
 
-on:
-  push:
-    branches:
-      - main
-  pull_request:
+on: push
 
 # Use TorchBench's docker image which has all basic dependencies.
 env:
@@ -16,7 +12,7 @@ jobs:
   pr-test:
     # AWS A10G GPU instance label: linux.g5.4xlarge.nvidia.gpu
     # OS version: Amazon Linux 2
-    runs-on: [linux.g5.4xlarge.nvidia.gpu]
+    runs-on: puzl-ubuntu-latest
     timeout-minutes: 180 # 3 hours
     steps:
       - name: Checkout Kineto
@@ -74,5 +70,6 @@ jobs:
         if: always()
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}-${{ github.event_name == 'workflow_dispatch' }}
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || 
+    github.sha }}-${{ github.event_name == 'workflow_dispatch' }}
   cancel-in-progress: true

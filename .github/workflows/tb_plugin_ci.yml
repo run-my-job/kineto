@@ -1,21 +1,9 @@
 name: TB_Plugin_CI
 
-on:
-  push:
-    branches:
-      - main
-      - release/**
-      - plugin/**
-
-  pull_request:
-    branches:
-      - main
-      - release/**
-      - plugin/**
-
+on: push
 jobs:
   generate-matrix:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     outputs:
       matrix: ${{ steps.set-matrix.outputs.matrix }}
     steps:
@@ -31,7 +19,7 @@ jobs:
 
   build:
     needs: generate-matrix
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     strategy:
       matrix: ${{fromJSON(needs.generate-matrix.outputs.matrix)}}
     steps:
